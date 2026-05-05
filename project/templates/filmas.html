@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block saturs %}
+
+<div class="content-wrapper">
+    <h1>🎬 Mana Filmu Kolekcija</h1>
+
+    <div class="filter-container">
+        <form method="GET" action="{{ url_for('radit_filmas') }}" class="filter-form">
+            
+            <div class="filter-group">
+                <label for="zanrs">Žanrs:</label>
+                <select name="zanrs" id="zanrs">
+                    <option value="">Visi žanri</option>
+                    {% for z in zanri %}
+                        <option value="{{ z.zanrs_id }}" 
+                            {% if request.args.get('zanrs') == z.zanrs_id|string %}selected{% endif %}>
+                            {{ z.zanrs }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="gads">Gads:</label>
+                <select name="gads" id="gads">
+                    <option value="">Visi gadi</option>
+                    {% for y in range(2026, 1899, -1) %}
+                        <option value="{{ y }}" 
+                            {% if request.args.get('gads') == y|string %}selected{% endif %}>
+                            {{ y }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="filter-btn">
+                    <i class="fas fa-filter"></i> Filtrēt
+                </button>
+                
+                <a href="{{ url_for('radit_filmas') }}" class="reset-btn">
+                    Notīrīt
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nosaukums</th>
+                    <th>Žanrs</th>
+                    <th>Valsts</th>
+                    <th>
+                        <a href="{{ url_for('radit_filmas', 
+                                            zanrs=request.args.get('zanrs', ''), 
+                                            gads=request.args.get('gads', ''), 
+                                            order_by='gads', 
+                                            sort=next_sort) }}" 
+                           style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                            Gads 
+                            <span>
+                                {% if request.args.get('order_by') == 'gads' %}
+                                    {% if request.args.get('sort') == 'asc' %}🔼{% else %}🔽{% endif %}
+                                {% else %}
+                                    ↕️
+                                {% endif %}
+                            </span>
+                        </a>
+                    </th>
+                    <th style="width: 50px;"></th> 
+                </tr>
+            </thead>
+            <tbody>
+                {% for film in films %}
+                <tr class="film-row">
+                    <td class="row-num">{{ loop.index }}</td>
+                    <td class="film-title">{{ film["films_nosaukums"] }}</td>
+                    <td>
+                        <span class="badge">{{ film["zanrs"] or "Nav norādīts" }}</span>
+                    </td>
+                    <td>{{ film["valsts"] or "Nav norādīts" }}</td>
+                    <td class="film-year">{{ film["gads"] }}</td>
+                    <td class="action-cell">
+    <a href="{{ url_for('dzest_filmu', id=film['id_films']) }}" 
+       class="delete-btn" 
+       title="Dzēst filmu"
+       onclick="return confirm('Vai tiešām vēlaties dzēst šo ierakstu?')">
+       🗑️
+    </a>
+</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 50px; opacity: 0.5;">
+                        🕵️‍♂️ Nekas netika atrasts...
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

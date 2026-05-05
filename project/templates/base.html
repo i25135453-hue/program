@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Filmu Portāls</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{{ url_for('sakums') }}">
+                    <span class="logo-icon">🎬</span> MOVIE<span>BASE</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('sakums') }}" class="nav-item">Sākums</a></li>
+                <li><a href="{{ url_for('radit_filmas') }}" class="nav-item">Filmu saraksts</a></li>
+                <li><a href="{{ url_for('pievienot_filmu') }}" class="btn-add">➕ Pievienot</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block saturs %}
+        {% endblock %}
+    </div>
+
+   
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                document.body.style.transition = "opacity 0.8s";
+                document.body.style.opacity = "1";
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
+</html>

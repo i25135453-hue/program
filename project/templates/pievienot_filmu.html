@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block saturs %}
+<div class="form-container">
+    <div class="form-header">
+        <span class="plus-icon">+</span>
+        <h1>Pievienot jaunu filmu</h1>
+        <p>Papildini savu digitālo kolekciju</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('pievienot_filmu') }}">
+        
+        <div class="input-group">
+            <label for="nosaukums">Filmas nosaukums</label>
+            <input type="text" name="nosaukums" id="nosaukums" placeholder="Piemēram: Inception" required>
+        </div>
+
+        <div class="input-group">
+            <label for="zanrs">Žanrs</label>
+            <select name="zanrs" id="zanrs" required>
+                <option value="" disabled selected>Izvēlies žanru</option>
+                <option value="1">Action</option>
+                <option value="2">Comedy</option>
+                <option value="3">Drama</option>
+                <option value="4">Horror</option>
+                <option value="5">Sci-Fi</option>
+                <option value="6">Fantasy</option>
+                <option value="7">Thriller</option>
+                <option value="8">Documentary</option>
+                <option value="9">Animation</option>
+                <option value="10">Adventure</option>
+                <option value="11">Crime</option>
+                <option value="12">Romance</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="valsts">Valsts</label>
+            <select name="valsts" id="valsts" required>
+                <option value="" disabled selected>Izvēlies valsti</option>
+                <option value="1">USA</option>
+                <option value="2">Latvia</option>
+                <option value="3">France</option>
+                <option value="4">UK</option>
+                <option value="5">Germany</option>
+                <option value="6">Japan</option>
+                <option value="7">South Korea</option>
+                <option value="8">Canada</option>
+                <option value="9">Italy</option>
+                <option value="10">Spain</option>
+                <option value="11">Poland</option>
+                <option value="12">Australia</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="gads">Izdošanas gads</label>
+            <input type="number" name="gads" id="gads" min="1888" max="2026" value="2024" required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            SAGLABĀT FILMU <span class="check-icon">✓</span>
+        </button>
+
+    </form>
+</div>
+{% endblock %}
